@@ -13,13 +13,15 @@ class HubspotService
       "description" => listing.summary
     }
 
-    @client.crm.deals.basic_api.create(body: { properties: properties })
+    @client.crm.deals.basic_api.create(
+      simple_public_object_input_for_create: { properties: properties }
+    )
   end
 
   def update_deal(listing)
     @client.crm.deals.basic_api.update(
       deal_id: listing.hubspot_deal_id,
-      body: {
+      simple_public_object_input: {
         properties: {
           "amount"      => listing.listing_price&.to_s,
           "description" => listing.summary,
